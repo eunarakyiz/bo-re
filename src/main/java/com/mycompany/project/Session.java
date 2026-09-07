@@ -1,67 +1,162 @@
 package com.mycompany.project;
 
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import java.awt.Component;
 
-/**
- * Tracks who is currently logged in, so screens like Borrow/Return can
- * check before letting the user proceed. This is a simple static holder
- * since the whole app runs in a single JVM/session at a time.
- */
+
 public class Session {
 
+
+    private static int userId;
+
     private static String username;
+
     private static String fullName;
-    private static String role; // "STUDENT" or "TEACHER_ADMIN"
 
-    private Session() {
+    private static String studentId;
+
+    private static String strand;
+
+    private static String role;
+
+
+
+    // LOGIN SAVE USER DATA
+
+    public static void login(
+            int id,
+            String user,
+            String name,
+            String studId,
+            String userStrand,
+            String userRole
+    ){
+
+        userId = id;
+
+        username = user;
+
+        fullName = name;
+
+        studentId = studId;
+
+        strand = userStrand;
+
+        role = userRole;
+
     }
 
-    public static void login(String username, String fullName, String role) {
-        Session.username = username;
-        Session.fullName = fullName;
-        Session.role = role;
-    }
 
-    public static void logout() {
+
+
+    // LOGOUT
+
+    public static void logout(){
+
+        userId = 0;
+
         username = null;
+
         fullName = null;
+
+        studentId = null;
+
+        strand = null;
+
         role = null;
+
     }
 
-    public static boolean isLoggedIn() {
-        return username != null;
+
+
+
+
+    // CHECK IF LOGGED IN
+
+    public static boolean isLoggedIn(){
+
+        return userId != 0;
+
     }
 
-    public static String getUsername() {
-        return username;
-    }
 
-    public static String getFullName() {
-        return fullName;
-    }
 
-    public static String getRole() {
-        return role;
-    }
 
-    /**
-     * Checks login status and, if the user isn't logged in, shows a
-     * blocking dialog and returns false. Use this at the top of any
-     * action that should require login:
-     *
-     *   if (!Session.requireLogin(this)) {
-     *       return;
-     *   }
-     */
-    public static boolean requireLogin(Component parent) {
-        if (!isLoggedIn()) {
-            JOptionPane.showMessageDialog(parent,
-                    "You need to log in first to do that.",
-                    "Login required",
-                    JOptionPane.WARNING_MESSAGE);
+
+    // USED BY BUTTONS LIKE BORROW/RETURN
+
+    public static boolean requireLogin(JFrame frame){
+
+
+        if(!isLoggedIn()){
+
+
+            JOptionPane.showMessageDialog(
+                    frame,
+                    "Please login first.",
+                    "Login Required",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+
             return false;
+
         }
+
+
         return true;
+
     }
+
+
+
+
+
+
+
+    // GETTERS
+
+
+    public static int getUserId(){
+
+        return userId;
+
+    }
+
+
+    public static String getUsername(){
+
+        return username;
+
+    }
+
+
+    public static String getFullName(){
+
+        return fullName;
+
+    }
+
+
+    public static String getStudentId(){
+
+        return studentId;
+
+    }
+
+
+    public static String getStrand(){
+
+        return strand;
+
+    }
+
+
+    public static String getRole(){
+
+        return role;
+
+    }
+
+
 }
